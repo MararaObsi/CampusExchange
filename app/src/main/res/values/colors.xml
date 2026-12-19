@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 60%: Main background -->
+    <color name="background">#101C2D</color>
+
+    <!-- 30%: Supporting surfaces -->
+    <color name="surface">#1D3048</color>
+    <color name="surface_variant">#263A53</color>
+    <color name="border">#344860</color>
+
+    <!-- 10%: Accent -->
+    <color name="primary">#20B99A</color>
+    <color name="primary_dark">#168F78</color>
+
+    <!-- Text -->
+    <color name="text_primary">#F4F7FC</color>
+    <color name="text_secondary">#AAB8CA</color>
+    <color name="text_muted">#71839A</color>
+
+    <!-- Status -->
+    <color name="success">#35C995</color>
+    <color name="warning">#F0B968</color>
+    <color name="error">#FF6B72</color>
+
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+</resources>
