@@ -1,5 +1,6 @@
 package com.first.campusexchange;
 
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
@@ -24,7 +25,7 @@ public class ItemDetailsActivity extends AppCompatActivity {
         }
         toolbar.setNavigationOnClickListener(v -> finish());
 
-        // Get data from Intent
+        // Retrieve product details
         String name = getIntent().getStringExtra("item_name");
         String category = getIntent().getStringExtra("item_category");
         String condition = getIntent().getStringExtra("item_condition");
@@ -32,8 +33,9 @@ public class ItemDetailsActivity extends AppCompatActivity {
         String description = getIntent().getStringExtra("item_description");
         String publisher = getIntent().getStringExtra("item_publisher");
         int imageResId = getIntent().getIntExtra("item_image", R.drawable.ic_generic_item);
+        String customUri = getIntent().getStringExtra("item_uri");
 
-        // Set Views
+        // Display data
         ((TextView) findViewById(R.id.detailTitle)).setText(name);
         ((TextView) findViewById(R.id.detailCategory)).setText(category != null ? category.toUpperCase() : "OTHER");
         ((TextView) findViewById(R.id.detailCondition)).setText(String.format("Condition: %s", condition));
@@ -42,7 +44,11 @@ public class ItemDetailsActivity extends AppCompatActivity {
         ((TextView) findViewById(R.id.detailPublisherName)).setText(publisher != null ? publisher : "Campus Student");
         
         ImageView ivDetail = findViewById(R.id.ivDetailImage);
-        if (imageResId != 0) {
+        if (customUri != null) {
+            ivDetail.setImageURI(Uri.parse(customUri));
+            ivDetail.setPadding(0,0,0,0);
+            ivDetail.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        } else {
             ivDetail.setImageResource(imageResId);
         }
 
@@ -51,7 +57,7 @@ public class ItemDetailsActivity extends AppCompatActivity {
         }
 
         findViewById(R.id.btnContact).setOnClickListener(v -> {
-            Toast.makeText(this, "Opening secure chat with " + publisher + "...", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "Messaging feature coming soon! You will be able to chat with " + publisher, Toast.LENGTH_LONG).show();
         });
     }
 }

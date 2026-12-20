@@ -33,10 +33,10 @@ public class SellItemActivity extends AppCompatActivity {
                 if (result.getResultCode() == RESULT_OK && result.getData() != null) {
                     selectedImageUri = result.getData().getData();
                     if (selectedImageUri != null) {
+                        // Crucial: Take persistable URI permissions if needed, but for simplicity here just displaying
                         ivUploadPreview.setImageURI(selectedImageUri);
                         ivUploadPreview.setVisibility(View.VISIBLE);
                         llUploadPlaceholder.setVisibility(View.GONE);
-                        Toast.makeText(this, "Photo attached!", Toast.LENGTH_SHORT).show();
                     }
                 }
             }
@@ -51,25 +51,12 @@ public class SellItemActivity extends AppCompatActivity {
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            getSupportActionBar().setTitle("Post New Item");
+            getSupportActionBar().setTitle("Publish Item");
         }
         toolbar.setNavigationOnClickListener(v -> finish());
 
-        // Initialize Views
-        etPublisherName = findViewById(R.id.etPublisherName);
-        etItemName = findViewById(R.id.etItemName);
-        etPrice = findViewById(R.id.etPrice);
-        etDescription = findViewById(R.id.etDescription);
-        spinnerCategory = findViewById(R.id.spinnerCategory);
-        rgCondition = findViewById(R.id.rgCondition);
-        ivUploadPreview = findViewById(R.id.ivUploadPreview);
-        llUploadPlaceholder = findViewById(R.id.llUploadPlaceholder);
-
-        // Setup Category Spinner
-        String[] categories = {"Books", "Electronics", "Stationery", "Other"};
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, categories);
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        spinnerCategory.setAdapter(adapter);
+        initializeViews();
+        setupCategorySpinner();
 
         findViewById(R.id.btnUploadPhoto).setOnClickListener(v -> {
             Intent intent = new Intent(Intent.ACTION_PICK, android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
@@ -79,32 +66,53 @@ public class SellItemActivity extends AppCompatActivity {
         findViewById(R.id.btnPublish).setOnClickListener(v -> publishListing());
     }
 
+    private void initializeViews() {
+        etPublisherName = findViewById(R.id.etPublisherName);
+        etItemName = findViewById(R.id.etItemName);
+        etPrice = findViewById(R.id.etPrice);
+        etDescription = findViewById(R.id.etDescription);
+        spinnerCategory = findViewById(R.id.spinnerCategory);
+        rgCondition = findViewById(R.id.rgCondition);
+        ivUploadPreview = findViewById(R.id.ivUploadPreview);
+        llUploadPlaceholder = findViewById(R.id.llUploadPlaceholder);
+    }
+
+    private void setupCategorySpinner() {
+        String[] categories = {"Books", "Electronics", "Stationery", "Lab", "Other"};
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, categories);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinnerCategory.setAdapter(adapter);
+    }
+
     private void publishListing() {
         String publisher = etPublisherName.getText().toString().trim();
         String name = etItemName.getText().toString().trim();
         String price = etPrice.getText().toString().trim();
         String description = etDescription.getText().toString().trim();
         
-        int selectedConditionId = rgCondition.getCheckedRadioButtonId();
+        int selectedId = rgCondition.getCheckedRadioButtonId();
         
-        if (publisher.isEmpty() || name.isEmpty() || price.isEmpty() || description.isEmpty() || selectedConditionId == -1) {
+        if (publisher.isEmpty() || name.isEmpty() || price.isEmpty() || description.isEmpty() || selectedId == -1) {
             Toast.makeText(this, "Please fill in all details.", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        RadioButton rbSelected = findViewById(selectedConditionId);
-        String condition = rbSelected.getText().toString();
+        String condition = ((RadioButton) findViewById(selectedId)).getText().toString();
         String category = spinnerCategory.getSelectedItem().toString();
 
-        Intent resultData = new Intent();
-        resultData.putExtra("name", name);
-        resultData.putExtra("category", category);
-        resultData.putExtra("condition", condition);
-        resultData.putExtra("price", price);
-        resultData.putExtra("description", description);
-        resultData.putExtra("publisher", publisher);
+        Intent res = new Intent();
+        res.putExtra("name", name);
+        res.putExtra("category", category);
+        res.putExtra("condition", condition);
+        res.putExtra("price", price);
+        res.putExtra("description", description);
+        res.putExtra("publisher", publisher);
         
-        setResult(RESULT_OK, resultData);
+        if (selectedImageUri != null) {
+            res.putExtra("image_uri", selectedImageUri.toString());
+        }
+        
+        setResult(RESULT_OK, res);
         finish();
     }
 }
