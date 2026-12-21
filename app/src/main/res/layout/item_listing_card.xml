@@ -1,5 +1,4 @@
 
-<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -10,7 +9,6 @@
     android:orientation="vertical"
     android:padding="12dp">
 
-    <!-- Large Product Image -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="240dp"
@@ -37,7 +35,6 @@
 
     </FrameLayout>
 
-    <!-- Product Name -->
     <TextView
         android:id="@+id/tvItemTitle"
         android:layout_width="match_parent"
@@ -50,7 +47,6 @@
         android:maxLines="2"
         android:ellipsize="end" />
 
-    <!-- Seller Information -->
     <TextView
         android:id="@+id/tvItemSeller"
         android:layout_width="match_parent"
@@ -60,7 +56,6 @@
         android:textColor="@color/text_secondary"
         android:textSize="13sp" />
 
-    <!-- Price and Details Button -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
