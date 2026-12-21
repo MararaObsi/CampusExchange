@@ -7,11 +7,12 @@
     android:clickable="true"
     android:focusable="true"
     android:orientation="vertical"
-    android:padding="12dp">
+    android:padding="8dp">
 
+    <!-- Wide and Tall Product Image -->
     <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="240dp"
+        android:layout_height="260dp"
         android:background="@drawable/bg_product_image"
         android:clipToOutline="true">
 
@@ -19,7 +20,7 @@
             android:id="@+id/ivProduct"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:padding="8dp"
+            android:padding="2dp"
             android:scaleType="fitCenter"
             android:adjustViewBounds="true" />
 
@@ -35,6 +36,7 @@
 
     </FrameLayout>
 
+    <!-- Product Name -->
     <TextView
         android:id="@+id/tvItemTitle"
         android:layout_width="match_parent"
@@ -47,6 +49,7 @@
         android:maxLines="2"
         android:ellipsize="end" />
 
+    <!-- Seller -->
     <TextView
         android:id="@+id/tvItemSeller"
         android:layout_width="match_parent"
@@ -56,6 +59,7 @@
         android:textColor="@color/text_secondary"
         android:textSize="13sp" />
 
+    <!-- Price and Button -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
