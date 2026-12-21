@@ -158,18 +158,52 @@ public class MainActivity extends AppCompatActivity {
         );
     }
 
+
     private void loadInitialData() {
-        items.add(new Item("MacBook Air M2", "Electronics", "New", "55000", "Powerful M2 chip, 8GB RAM, 256GB SSD. Used for 3 months. Perfect for CS students.", "Mari", R.drawable.ic_laptop));
-        items.add(new Item("University Biology", "Books", "Good", "600", "Campbell Biology 12th Edition. Essential for pre-med students.", "Abebe", R.drawable.ic_book));
-        items.add(new Item("Engineering Calculator", "Electronics", "Used", "950", "Casio FX-991EX ClassWiz. Essential for engineering final exams.", "Kebede", R.drawable.ic_calculator));
-        items.add(new Item("Algorithms Design", "Books", "New", "1100", "Introduction to Algorithms (CLRS) 4th Edition. Brand new copy.", "Sara", R.drawable.ic_book));
-        items.add(new Item("Campus Backpack", "Other", "Good", "1800", "Anti-theft water-resistant backpack with hidden USB port and 15-inch laptop slot.", "Mari", R.drawable.ic_backpack));
-        items.add(new Item("Adjustable Desk Lamp", "Other", "Used", "400", "Bright LED lamp with 3 color modes. Perfect for late-night study.", "Hanna", R.drawable.ic_lamp));
-        items.add(new Item("Smart Student Watch", "Electronics", "New", "3200", "Fitness tracking and classroom notifications. 10-day battery life.", "Dawit", R.drawable.ic_watch));
-        items.add(new Item("Organic Chemistry", "Books", "Good", "500", "Klein's Organic Chemistry. Very helpful for second-year chemistry students.", "Samuel", R.drawable.ic_book));
-        items.add(new Item("Math Geometry Set", "Stationery", "New", "150", "Full metal set with compass, protractor, and various rulers.", "Mari", R.drawable.ic_stationery));
-        items.add(new Item("Lab Safety Goggles", "Lab", "Like new", "250", "Clear goggles, fog-resistant. Required for all lab practicals.", "Beti", R.drawable.ic_lab));
+
+        items.clear();
+
+        items.add(new Item("MacBook Air M2", "Electronics", "New", "55000",
+                "Powerful M2 chip, 8GB RAM, 256GB SSD. Used for 3 months. Perfect for CS students.",
+                "Mari", R.drawable.macbook));
+
+        items.add(new Item("University Biology", "Books", "Good", "600",
+                "Campbell Biology 12th Edition. Essential for pre-med students.",
+                "Abebe", R.drawable.university_biology));
+
+        items.add(new Item("Engineering Calculator", "Electronics", "Used", "950",
+                "Casio FX-991EX ClassWiz. Essential for engineering final exams.",
+                "Kebede", R.drawable.engineering_calculator));
+
+        items.add(new Item("Algorithm Design", "Books", "New", "1100",
+                "Introduction to Algorithms (CLRS) 4th Edition. Brand new copy.",
+                "Sara", R.drawable.algorithm_design));
+
+        items.add(new Item("Campus Backpack", "Other", "Good", "1800",
+                "Anti-theft water-resistant backpack with hidden USB port and 15-inch laptop slot.",
+                "Mari", R.drawable.campus_backpack));
+
+        items.add(new Item("Adjustable Desk Lamp", "Other", "Used", "400",
+                "Bright LED lamp with 3 color modes. Perfect for late-night study.",
+                "Hanna", R.drawable.adjustable_desk_lamp));
+
+        items.add(new Item("Smart Student Watch", "Electronics", "New", "3200",
+                "Fitness tracking and classroom notifications. 10-day battery life.",
+                "Dawit", R.drawable.smart_student_watch));
+
+        items.add(new Item("Organic Chemistry", "Books", "Good", "500",
+                "Klein's Organic Chemistry. Very helpful for second-year chemistry students.",
+                "Samuel", R.drawable.organic_chemistry));
+
+        items.add(new Item("Math Geometry Set", "Stationery", "New", "150",
+                "Full metal set with compass, protractor, and various rulers.",
+                "Mari", R.drawable.math_geometry_set));
+
+        items.add(new Item("Lab Safety Goggles", "Lab", "Like new", "250",
+                "Clear goggles, fog-resistant. Required for all lab practicals.",
+                "Beti", R.drawable.lab_safety_goggles));
     }
+
 
     private void setupDrawer() {
         btnMenu.setOnClickListener(v -> openDrawer());
